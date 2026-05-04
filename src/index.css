@@ -1,0 +1,150 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+:root {
+  /* Surface */
+  --bg-0: #09090b;
+  --bg-1: #111113;
+  --bg-2: #19191d;
+  --bg-3: #222228;
+
+  /* Borders */
+  --border-1: #27272a;
+  --border-2: #3f3f46;
+
+  /* Text */
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Accent — warm green for "Grove" */
+  --accent: #86efac;
+  --accent-dim: #4ade80;
+  --accent-bg: rgba(134, 239, 172, 0.08);
+  --accent-border: rgba(134, 239, 172, 0.2);
+
+  /* Semantic */
+  --info: #93c5fd;
+  --warning: #fcd34d;
+  --error: #fca5a5;
+  --success: #86efac;
+}
+
+html, body {
+  margin: 0;
+  background: var(--bg-0);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+code, pre {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ─── Animations ─── */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeSlideIn 0.3s ease-out both;
+}
+
+/* ─── Markdown inside chat ─── */
+.markdown {
+  overflow-wrap: anywhere;
+}
+.markdown > *:first-child {
+  margin-top: 0;
+}
+.markdown > *:last-child {
+  margin-bottom: 0;
+}
+
+.markdown p {
+  margin: 0 0 0.5em;
+}
+
+.markdown strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.markdown em {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.markdown code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-1);
+  border-radius: 4px;
+  padding: 0.15em 0.35em;
+  color: var(--accent);
+}
+
+.markdown pre {
+  margin: 0.5em 0;
+  padding: 12px 14px;
+  background: var(--bg-0);
+  border: 1px solid var(--border-1);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.markdown pre code {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 0.82em;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 0.4em 0;
+  padding-left: 1.3em;
+}
+
+.markdown li {
+  margin: 0.15em 0;
+}
+
+.markdown li + li {
+  margin-top: 0.15em;
+}
+
+.markdown blockquote {
+  margin: 0.5em 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--border-2);
+  color: var(--text-muted);
+}
+
+.markdown a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.markdown hr {
+  border: none;
+  border-top: 1px solid var(--border-1);
+  margin: 0.75em 0;
+}
